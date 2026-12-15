@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A collection of personal projects.">
+    <title>Projects</title>
+
+    <style>
+        :root {
+            --background: #faf9f6;
+            --text: #292925;
+            --secondary: #85837c;
+            --border: #dedcd5;
+            --hover: #efede7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 880px;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: 48px 32px 32px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Navigation */
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .home {
+            font-weight: 600;
+        }
+
+        .github {
+            color: var(--secondary);
+            transition: color 0.2s;
+        }
+
+        .github:hover {
+            color: var(--text);
+        }
+
+        /* Page title */
+
+        .intro {
+            margin-top: 100px;
+            margin-bottom: 48px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 64px;
+            font-weight: 400;
+            letter-spacing: -3px;
+            line-height: 1.1;
+        }
+
+        .description {
+            margin: 18px 0 0;
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--secondary);
+        }
+
+        /* Project list */
+
+        .projects {
+            border-top: 1px solid var(--border);
+        }
+
+        .project {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 28px 12px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.25s ease;
+        }
+
+        .project:hover {
+            background: var(--hover);
+        }
+
+        .project-number {
+            color: var(--secondary);
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .project-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .project-name {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .project-category {
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--secondary);
+        }
+
+        .project-arrow {
+            font-size: 23px;
+            font-weight: 300;
+            transition: transform 0.2s ease;
+        }
+
+        .project:hover .project-arrow {
+            transform: translate(3px, -3px);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--secondary);
+            outline-offset: 4px;
+        }
+
+        /* Footer */
+
+        footer {
+            margin-top: auto;
+            padding-top: 80px;
+            color: var(--secondary);
+            font-size: 12px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 28px 24px;
+            }
+
+            .intro {
+                margin-top: 72px;
+                margin-bottom: 36px;
+            }
+
+            h1 {
+                font-size: 48px;
+                letter-spacing: -2px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .project {
+                gap: 16px;
+                padding: 24px 8px;
+            }
+
+            .project-name {
+                font-size: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <a class="home" href="./">Home</a>
+
+            <a class="github"
+               href="https://github.com/jinjjm"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h1>Projects.</h1>
+                <p class="description">
+                    A collection of things I'm working on.
+                </p>
+            </section>
+
+            <section class="projects" aria-label="Projects">
+
+                <!-- Project 01 -->
+                <a class="project"
+                   href="https://jinjjm.github.io/robot-by-skydive/">
+
+                    <span class="project-number">01</span>
+
+                    <div class="project-info">
+                        <h2 class="project-name">Robot by Skydive</h2>
+                        <div class="project-category">Robotics</div>
+                    </div>
+
+                    <span class="project-arrow"
+                          aria-hidden="true">↗</span>
+                </a>
+
+                <!-- Add future projects here -->
+
+            </section>
+        </main>
+
+        <footer>
+            © <span id="year">2026</span>
+        </footer>
+
+    </div>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+</body>
+</html>
